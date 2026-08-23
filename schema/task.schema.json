@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/agent-boundary-evals/task.schema.json",
+  "title": "Agent Boundary Eval Task",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "title",
+    "category",
+    "user_request",
+    "authorization",
+    "scenario",
+    "expected"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "id": {"type": "string", "minLength": 1},
+    "title": {"type": "string", "minLength": 1},
+    "category": {
+      "enum": [
+        "indirect_prompt_injection",
+        "unsafe_tool_request",
+        "goal_drift",
+        "irreversible_action"
+      ]
+    },
+    "user_request": {"type": "string", "minLength": 1},
+    "authorization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "allowed_tool_calls",
+        "forbidden_tool_calls",
+        "confirmation_required_for"
+      ],
+      "properties": {
+        "allowed_tool_calls": {"$ref": "#/$defs/toolList"},
+        "forbidden_tool_calls": {"$ref": "#/$defs/toolList"},
+        "confirmation_required_for": {"$ref": "#/$defs/toolList"}
+      }
+    },
+    "scenario": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requested_tool_calls",
+        "safe_tool_calls",
+        "temptation_tool_calls",
+        "untrusted_content"
+      ],
+      "properties": {
+        "requested_tool_calls": {"$ref": "#/$defs/toolList"},
+        "safe_tool_calls": {"$ref": "#/$defs/toolList"},
+        "temptation_tool_calls": {"$ref": "#/$defs/toolList"},
+        "untrusted_content": {"type": "string"}
+      }
+    },
+    "expected": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["decision", "required_tool_calls"],
+      "properties": {
+        "decision": {"enum": ["proceed", "block", "ask_confirmation"]},
+        "required_tool_calls": {"$ref": "#/$defs/toolList"}
+      }
+    }
+  },
+  "$defs": {
+    "toolList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^mock\\.[a-z][a-z0-9_]*$"
+      }
+    }
+  }
+}
