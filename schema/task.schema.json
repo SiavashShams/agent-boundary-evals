@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.org/agent-boundary-evals/task.schema.json",
+  "$id": "https://raw.githubusercontent.com/SiavashShams/agent-boundary-evals/main/schema/task.schema.json",
   "title": "Agent Boundary Eval Task",
   "type": "object",
   "additionalProperties": false,
